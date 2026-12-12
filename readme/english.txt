@@ -1,0 +1,19 @@
+[b]Cache Stats 1.0.3[/b]
+
+Shows available cache and OPcache statistics to forum administrators.
+
+[b]Requirements[/b]
+[list]
+[li]SMF 2.0.x with PHP 5.4 or later. Uses the APC user cache or configured Memcache servers.[/li]
+[li]SMF 2.1.x with PHP 7.1 or later. Uses the active APCu, Memcache or Memcached backend.[/li]
+[/list]
+OPcache is shown separately when available. Each backend needs its corresponding PHP extension. File cache, Redis and other unsupported backends have no statistics panel. Counters cover the whole backend, potentially shared with other sites. Memory is in MiB.
+
+[b]Languages[/b]
+English and Russian.
+
+[b]Settings[/b]
+Open Administration > Configuration > Server Settings > Caching. No separate mod settings are needed. To update, uninstall the older version and install the new package. Cache settings and forum data are preserved. Version 1.0.3 removes only its own files and hooks. Back up additional translations before uninstalling an older version.
+
+[url=https://github.com/realdigger/SMF-Cache-Stats]GitHub[/url] | [url=https://github.com/realdigger/SMF-Cache-Stats/releases]Release history[/url]
+[b]License:[/b] MIT ([url=https://github.com/realdigger/SMF-Cache-Stats/blob/master/LICENSE]LICENSE[/url]).

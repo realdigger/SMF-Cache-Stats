@@ -1,0 +1,12 @@
+.idea/
+todo.txt
+tests/
+docs/
+.agents/
+.codex/
+AGENTS.md
+inbox/
+*.zip
+*.tar.gz
+*.log
+__pycache__/

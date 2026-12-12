@@ -1,11 +1,11 @@
 <?php
 /**
+ * SMF Cache Stats: register and remove package integration hooks.
  * @package SMF Cache Stats
- * @file hooks.php
- * @author digger <digger@mysmf.net> <http://mysmf.net>
- * @copyright Copyright (c) 2017, digger
+ * @copyright Copyright (c) 2017-2026, digger
+ * @link https://github.com/realdigger/SMF-Cache-Stats
  * @license The MIT License (MIT) https://opensource.org/licenses/MIT
- * @version 1.0
+ * @version 1.0.3
  */
 
 global $context, $user_info;
@@ -24,6 +24,9 @@ if (file_exists(dirname(__FILE__) . '/SSI.php') && !defined('SMF')) {
 if ((SMF == 'SSI') && !$user_info['is_admin']) {
     die('Admin privileges required.');
 }
+if (SMF == 'SSI') {
+    checkSession('request');
+}
 
 if (!empty($context['uninstalling'])) {
     $call = 'remove_integration_function';
@@ -36,5 +39,6 @@ foreach ($hooks as $hook => $function) {
 }
 
 if (SMF == 'SSI') {
-    echo 'Database changes are complete! <a href="/">Return to the main page</a>.';
+    global $scripturl;
+    echo 'Database changes are complete! <a href="' . htmlspecialchars($scripturl, ENT_QUOTES, $context['character_set']) . '">Return to the main page</a>.';
 }

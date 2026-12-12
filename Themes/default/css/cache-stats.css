@@ -1,0 +1,13 @@
+.cache_stats dl.settings {
+    display: grid;
+    grid-template-columns: 48% 52%;
+}
+.cache_stats dl.settings dt,
+.cache_stats dl.settings dd {
+    float: none;
+    width: auto;
+    margin: 0;
+    padding: 4px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}

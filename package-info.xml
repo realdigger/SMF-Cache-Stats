@@ -5,18 +5,50 @@
     <id>digger:cache_stats</id>
     <name>Cache Stats</name>
     <type>modification</type>
-    <version>1.0 beta 2</version>
+    <version>1.0.3</version>
 
     <install for="2.0 - 2.0.99">
-        <readme>README.md</readme>
-        <require-dir name="Sources" destination="$boarddir"/>
-        <require-dir name="Themes" destination="$boarddir"/>
+        <readme parsebbc="true">readme/english.txt</readme>
+        <readme lang="russian" parsebbc="true">readme/russian.txt</readme>
+        <readme lang="russian-utf8" parsebbc="true">readme/russian-utf8.txt</readme>
+        <require-file name="Sources/Mod-CacheStats.php" destination="$sourcedir"/>
+        <require-file name="Sources/Class-CacheStats.php" destination="$sourcedir"/>
+        <require-file name="Themes/default/css/cache-stats.css" destination="$themedir/css"/>
+        <require-file name="Themes/default/languages/CacheStats/CacheStats.english.php" destination="$languagedir/CacheStats"/>
+        <require-file name="Themes/default/languages/CacheStats/CacheStats.english-utf8.php" destination="$languagedir/CacheStats"/>
+        <require-file name="Themes/default/languages/CacheStats/CacheStats.russian.php" destination="$languagedir/CacheStats"/>
+        <require-file name="Themes/default/languages/CacheStats/CacheStats.russian-utf8.php" destination="$languagedir/CacheStats"/>
+        <database>hooks.php</database>
+        <redirect url="?action=admin;area=serversettings;sa=cache" timeout="5000"/>
+    </install>
+
+    <install for="2.1 - 2.1.99">
+        <readme parsebbc="true">readme/english.txt</readme>
+        <readme lang="russian" parsebbc="true">readme/russian-utf8.txt</readme>
+        <require-file name="Sources/Mod-CacheStats.php" destination="$sourcedir"/>
+        <require-file name="Sources/Class-CacheStats.php" destination="$sourcedir"/>
+        <require-file name="Themes/default/css/cache-stats.css" destination="$themedir/css"/>
+        <require-file name="Themes/default/languages/CacheStats/CacheStats.english.php" destination="$languagedir/CacheStats"/>
+        <require-file name="SMF21/CacheStats.russian.php" destination="$languagedir/CacheStats"/>
         <database>hooks.php</database>
         <redirect url="?action=admin;area=serversettings;sa=cache" timeout="5000"/>
     </install>
 
     <uninstall for="2.0 - 2.0.99">
-        <remove-dir name="$languagedir/CacheStats"/>
+        <remove-file name="$themedir/css/cache-stats.css"/>
+        <remove-file name="$languagedir/CacheStats/CacheStats.english.php"/>
+        <remove-file name="$languagedir/CacheStats/CacheStats.english-utf8.php"/>
+        <remove-file name="$languagedir/CacheStats/CacheStats.russian.php"/>
+        <remove-file name="$languagedir/CacheStats/CacheStats.russian-utf8.php"/>
+        <remove-file name="$sourcedir/Mod-CacheStats.php"/>
+        <remove-file name="$sourcedir/Class-CacheStats.php"/>
+        <code>hooks.php</code>
+    </uninstall>
+
+    <uninstall for="2.1 - 2.1.99">
+        <remove-file name="$themedir/css/cache-stats.css"/>
+        <remove-file name="$languagedir/CacheStats/CacheStats.english.php"/>
+        <remove-file name="$languagedir/CacheStats/CacheStats.russian.php"/>
         <remove-file name="$sourcedir/Mod-CacheStats.php"/>
         <remove-file name="$sourcedir/Class-CacheStats.php"/>
         <code>hooks.php</code>

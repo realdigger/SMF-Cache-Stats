@@ -1,11 +1,11 @@
 <?php
 /**
+ * SMF Cache Stats: cache statistics on the server settings page.
  * @package SMF Cache Stats
- * @file Mod-CacheStats.php
- * @author digger <digger@mysmf.net> <http://mysmf.net>
- * @copyright Copyright (c) 2017-2018, digger
+ * @copyright Copyright (c) 2017-2026, digger
+ * @link https://github.com/realdigger/SMF-Cache-Stats
  * @license The MIT License (MIT) https://opensource.org/licenses/MIT
- * @version 1.0
+ * @version 1.0.3
  */
 
 if (!defined('SMF')) {
@@ -19,42 +19,41 @@ if (!defined('SMF')) {
 function loadCacheStatsHooks()
 {
     add_integration_function('integrate_menu_buttons', 'addCacheStatsCopyright', false);
-    add_integration_function('integrate_admin_areas', 'viewCacheStats', false);
+    add_integration_function('integrate_load_theme', 'loadCacheStatsLanguage', false);
+    if (defined('SMF_VERSION') && version_compare(SMF_VERSION, '2.1', '>=')) {
+        add_integration_function('integrate_modify_cache_settings', 'viewCacheStats', false);
+    } else {
+        add_integration_function('integrate_admin_areas', 'viewCacheStats', false);
+    }
+}
+
+function loadCacheStatsLanguage()
+{
+    if (!empty($_REQUEST['action']) && $_REQUEST['action'] == 'admin' && !empty($_REQUEST['area']) && $_REQUEST['area'] == 'serversettings' && !empty($_REQUEST['sa']) && $_REQUEST['sa'] == 'cache' && allowedTo('admin_forum')) {
+        loadLanguage('CacheStats/CacheStats');
+    }
 }
 
 function prepareCacheStatsInfo($stats = array(), $title = '')
 {
-    global $txt;
+    global $txt, $context;
+
+    $titles = array('opcache' => 'OPcache', 'apc' => 'APC', 'apcu' => 'APCu', 'Apcu' => 'APCu');
+    $title = isset($titles[$title]) ? $titles[$title] : ucwords($title);
 
     $text =
-        '<div class="information">' .
+        '<div class="information cache_stats">' .
         '<dl class="settings">' .
-        '<dt><strong>' . ucwords($title) . '</strong></dt><dd>&nbsp;</dd>';
+        '<dt><strong>' . htmlspecialchars($title, ENT_QUOTES | ENT_SUBSTITUTE, $context['character_set']) . '</strong></dt><dd>&nbsp;</dd>';
 
     foreach ($stats as $key => $value) {
-        $text .= '<dt>' . $txt[$key] . '</dt><dd>' . $value . '</dd>';
+        $label = isset($txt[$key]) ? $txt[$key] : $key;
+        $text .= '<dt>' . htmlspecialchars($label, ENT_QUOTES | ENT_SUBSTITUTE, $context['character_set']) . '</dt><dd>' . nl2br(htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, $context['character_set'])) . '</dd>';
     }
 
     $text .= '</dl></div>';
 
     return $text;
-}
-
-function replaceBufferCacheStats($buffer)
-{
-    global $context;
-
-    if (empty($context['cacheStatsBuffer'])) {
-        return $buffer;
-    }
-
-    $buffer = str_replace(
-        '<hr class="hrcolor clear" />',
-        '<hr class="hrcolor clear" />' . $context['cacheStatsBuffer'] . '<hr class="hrcolor clear" />',
-        $buffer
-    );
-
-    return $buffer;
 }
 
 /**
@@ -64,27 +63,30 @@ function replaceBufferCacheStats($buffer)
 
 function viewCacheStats()
 {
-    global $sourcedir, $context, $modSettings;
+    global $sourcedir, $context, $settings;
+
+    if (empty($_REQUEST['action']) || $_REQUEST['action'] != 'admin' || empty($_REQUEST['area']) || $_REQUEST['area'] != 'serversettings' || empty($_REQUEST['sa']) || $_REQUEST['sa'] != 'cache' || isset($_GET['save']) || !allowedTo('admin_forum') || !empty($context['cache_stats_loaded'])) {
+        return false;
+    }
+    $context['cache_stats_loaded'] = true;
+
     require_once($sourcedir . '/Class-CacheStats.php');
     loadLanguage('CacheStats/CacheStats');
-
-    if (!empty($context['current_action']) && $context['current_action'] == 'admin' && $context['current_subaction'] == 'cache') {
-        add_integration_function('integrate_buffer', 'replaceBufferCacheStats', false);
-    }
+    $context['html_headers'] .= '<link rel="stylesheet" href="' . htmlspecialchars($settings['default_theme_url'] . '/css/cache-stats.css?103', ENT_QUOTES, $context['character_set']) . '" />';
 
     // Check for opcache
     $opcacheStats = new CacheStats('opcache');
-    $opcacheStats->getStats();
-
-    $context['cacheStatsBuffer'] = prepareCacheStatsInfo($opcacheStats->stats, $opcacheStats->cache);
+    $context['cacheStatsBuffer'] = $opcacheStats->getStats() ? prepareCacheStatsInfo($opcacheStats->stats, $opcacheStats->cache) : '';
 
     $cacheStats = new CacheStats();
 
-    if (!$cacheStats->getStats()) {
-        return false;
+    if ($cacheStats->getStats()) {
+        $context['cacheStatsBuffer'] .= prepareCacheStatsInfo($cacheStats->stats, str_replace('Implementation', '', $cacheStats->cache));
     }
 
-    $context['cacheStatsBuffer'] .= prepareCacheStatsInfo($cacheStats->stats, $cacheStats->cache);
+    if (!empty($context['cacheStatsBuffer'])) {
+        $context['settings_insert_above'] = (isset($context['settings_insert_above']) ? $context['settings_insert_above'] : '') . $context['cacheStatsBuffer'];
+    }
 
     unset($opcacheStats, $cacheStats);
     return true;
@@ -97,7 +99,7 @@ function addCacheStatsCopyright()
 {
     global $context;
 
-    if ($context['current_action'] == 'credits') {
-        $context['copyrights']['mods'][] = '<a href="https://mysmf.net/mods/cache-stats" target="_blank">Cache Stats</a> &copy; 2017-2021, digger';
+    if (!empty($context['current_action']) && $context['current_action'] == 'credits') {
+        $context['copyrights']['mods'][] = '<a href="https://github.com/realdigger/SMF-Cache-Stats" target="_blank" rel="noopener">Cache Stats</a> &copy; 2017-2026, digger';
     }
 }

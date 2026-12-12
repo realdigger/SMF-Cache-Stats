@@ -1,21 +1,21 @@
 <?php
 /**
+ * SMF Cache Stats: interface translations.
  * @package SMF Cache Stats
- * @file CacheStats.english.php
- * @author digger <digger@mysmf.net> <http://mysmf.net>
- * @copyright Copyright (c) 2017, digger
+ * @version 1.0.3
+ * @copyright Copyright (c) 2017-2026, digger
+ * @link https://github.com/realdigger/SMF-Cache-Stats
  * @license The MIT License (MIT) https://opensource.org/licenses/MIT
- * @version 1.0
  */
 
 $txt['cache_stats_version']     = 'Version';
-$txt['cache_stats_maxbytes']    = 'Memory Limit';
-$txt['cache_stats_bytes']       = 'Memory Used';
+$txt['cache_stats_server_version'] = 'Server Version';
+$txt['cache_stats_maxbytes']    = 'Memory Limit (MiB)';
+$txt['cache_stats_bytes']       = 'Memory Used (MiB)';
 $txt['cache_stats_connections'] = 'Connections';
 $txt['cache_stats_items']       = 'Items';
 $txt['cache_stats_hits']        = 'Hits';
 $txt['cache_stats_miss']        = 'Misses';
-$txt['cache_stats_keys']        = 'Keys';
 $txt['cache_stats_scripts']     = 'Scripts';
 
 $txt['cache_stats_num_slots']  = 'Slots';
